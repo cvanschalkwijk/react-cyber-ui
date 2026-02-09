@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "./animations.css";
+@import "./effects.css";
+
+/* ============================================================================
+   Cyber Theme Tokens (Tailwind v4 @theme)
+   Ported from ~/workspace/screenr/frontend/tailwind.config.js
+   ============================================================================ */
+
+@theme {
+  /* Background colors */
+  --color-cyber-black: #000000;
+  --color-cyber-void: #0a0a0f;
+  --color-cyber-dark: #0d0d12;
+  --color-cyber-panel: #12121a;
+  --color-cyber-border: #1a1a2e;
+  --color-cyber-muted: #2a2a3e;
+
+  /* Neon accent colors */
+  --color-neon-cyan: #00ffff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-pink: #ff1493;
+  --color-neon-green: #00ff00;
+  --color-neon-lime: #39ff14;
+  --color-neon-yellow: #ffd000;
+  --color-neon-amber: #ffbf00;
+  --color-neon-orange: #ff6600;
+  --color-neon-red: #ff0040;
+  --color-neon-purple: #9d00ff;
+  --color-neon-blue: #00a2ff;
+
+  /* Terminal colors */
+  --color-terminal-green: #00ff00;
+  --color-terminal-amber: #ffbf00;
+  --color-terminal-red: #ff3333;
+  --color-terminal-blue: #00bfff;
+
+  /* Font families */
+  --font-mono: "JetBrains Mono", "Fira Code", "Monaco", "Consolas", monospace;
+  --font-display: "Orbitron", sans-serif;
+  --font-terminal: "VT323", monospace;
+
+  /* Box shadows - neon glows */
+  --shadow-neon-cyan: 0 0 5px #00ffff, 0 0 20px rgba(0, 255, 255, 0.3), 0 0 40px
+    rgba(0, 255, 255, 0.1);
+  --shadow-neon-magenta: 0 0 5px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.3), 0 0 40px
+    rgba(255, 0, 255, 0.1);
+  --shadow-neon-green: 0 0 5px #00ff00, 0 0 20px rgba(0, 255, 0, 0.3), 0 0 40px rgba(0, 255, 0, 0.1);
+  --shadow-neon-pink: 0 0 5px #ff1493, 0 0 20px rgba(255, 20, 147, 0.3), 0 0 40px
+    rgba(255, 20, 147, 0.1);
+  --shadow-neon-amber: 0 0 5px #ffbf00, 0 0 20px rgba(255, 191, 0, 0.3), 0 0 40px
+    rgba(255, 191, 0, 0.1);
+  --shadow-neon-red: 0 0 5px #ff0040, 0 0 20px rgba(255, 0, 64, 0.3), 0 0 40px rgba(255, 0, 64, 0.1);
+  --shadow-glow-sm: 0 0 10px currentColor;
+  --shadow-glow-md: 0 0 20px currentColor;
+  --shadow-glow-lg: 0 0 40px currentColor;
+  --shadow-inner-glow: inset 0 0 30px rgba(0, 255, 255, 0.05);
+
+  /* Animations */
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-flicker: flicker 0.15s infinite;
+  --animate-scan: scan 8s linear infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-glitch: glitch 0.3s infinite;
+  --animate-data-stream: dataStream 20s linear infinite;
+  --animate-typing: typing 3.5s steps(40, end);
+  --animate-border-flow: borderFlow 3s linear infinite;
+}
+
+/* ============================================================================
+   Base Styles
+   ============================================================================ */
+
+@layer base {
+  body {
+    @apply bg-cyber-black text-neon-cyan font-mono;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+      ), linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px), #000000;
+    background-size: 100% 2px, 40px 40px, 40px 40px, 100% 100%;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+    border-left: 1px solid rgba(0, 255, 255, 0.1);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffff 0%, #ff00ff 100%);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00ffff 0%, #ff1493 100%);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+
+  /* Text selection */
+  ::selection {
+    background: rgba(255, 0, 255, 0.3);
+    color: #00ffff;
+  }
+}

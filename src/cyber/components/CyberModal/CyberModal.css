@@ -1,0 +1,81 @@
+@reference "../../styles/cyber.css";
+
+/* CyberModal - cyberpunk-styled modal dialog */
+
+/* Overlay backdrop */
+.cyber-modal-overlay {
+  @apply fixed inset-0;
+  z-index: 150;
+  background: rgba(0, 0, 0, 0.8);
+  animation: cyber-modal-overlay-in 0.2s ease-out;
+}
+
+/* Content wrapper - centered on screen */
+.cyber-modal-content-wrapper {
+  @apply fixed inset-0 flex items-center justify-center px-4;
+  z-index: 151;
+  animation: cyber-modal-content-in 0.2s ease-out;
+}
+
+/* Entry animations */
+@keyframes cyber-modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cyber-modal-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Exit animations (Radix adds data-[state=closed]) */
+.cyber-modal-overlay[data-state="closed"] {
+  animation: cyber-modal-overlay-out 0.2s ease-in;
+}
+
+.cyber-modal-content-wrapper[data-state="closed"] {
+  animation: cyber-modal-content-out 0.2s ease-in;
+}
+
+@keyframes cyber-modal-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cyber-modal-content-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-modal-overlay,
+  .cyber-modal-content-wrapper {
+    animation: none;
+  }
+
+  .cyber-modal-overlay[data-state="closed"],
+  .cyber-modal-content-wrapper[data-state="closed"] {
+    animation: none;
+  }
+}

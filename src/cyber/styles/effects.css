@@ -1,0 +1,576 @@
+/* ============================================================================
+   Component & Utility Classes
+   Ported from ~/workspace/screenr/frontend/src/style.css
+   ============================================================================ */
+
+@layer components {
+  /* === PANELS === */
+
+  .cyber-panel {
+    @apply bg-cyber-panel border border-cyber-border relative overflow-hidden;
+    box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.03), 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .cyber-panel::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+      linear-gradient(-135deg, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+  }
+
+  /* Animated gradient border */
+  .cyber-border {
+    @apply relative;
+  }
+
+  .cyber-border::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    border: 1px solid transparent;
+    background: linear-gradient(90deg, #00ffff, #ff00ff, #00ffff) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderFlow 3s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  /* === NEON TEXT GLOW === */
+
+  .neon-text-cyan {
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
+  }
+
+  .neon-text-magenta {
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5);
+  }
+
+  .neon-text-green {
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 20px rgba(0, 255, 0, 0.5);
+  }
+
+  .neon-text-pink {
+    color: #ff1493;
+    text-shadow: 0 0 5px #ff1493, 0 0 10px #ff1493, 0 0 20px rgba(255, 20, 147, 0.5);
+  }
+
+  .neon-text-amber {
+    color: #ffbf00;
+    text-shadow: 0 0 5px #ffbf00, 0 0 10px #ffbf00, 0 0 20px rgba(255, 191, 0, 0.5);
+  }
+
+  .neon-text-red {
+    color: #ff0040;
+    text-shadow: 0 0 5px #ff0040, 0 0 10px #ff0040, 0 0 20px rgba(255, 0, 64, 0.5);
+  }
+
+  /* Price glow */
+  .price-glow-green {
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.6), 0 0 16px rgba(0, 255, 0, 0.4), 0 0 24px
+      rgba(0, 255, 0, 0.2);
+  }
+
+  .price-glow-red {
+    text-shadow: 0 0 8px rgba(255, 0, 64, 0.6), 0 0 16px rgba(255, 0, 64, 0.4), 0 0 24px
+      rgba(255, 0, 64, 0.2);
+  }
+
+  /* === GLITCH BUTTON === */
+
+  .glitch-btn {
+    @apply relative px-5 py-2.5 bg-transparent font-mono text-xs font-bold uppercase tracking-widest cursor-pointer overflow-hidden whitespace-nowrap flex-shrink-0;
+    @apply border-2 border-neon-cyan text-neon-cyan;
+    @apply transition-all duration-300;
+  }
+
+  .glitch-btn:hover,
+  .glitch-btn:focus {
+    @apply bg-neon-cyan text-cyber-black outline-none;
+    box-shadow: 0 0 25px var(--color-neon-cyan);
+  }
+
+  .glitch-btn:active {
+    transform: scale(0.97);
+  }
+
+  .glitch-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .glitch-btn:disabled:hover {
+    @apply bg-transparent text-neon-cyan;
+    box-shadow: none;
+  }
+
+  .glitch-btn .btn-text {
+    @apply relative z-10;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Hide all button content on hover */
+  .glitch-btn:hover > *,
+  .glitch-btn:focus > * {
+    opacity: 0;
+  }
+
+  .glitch-btn:disabled:hover > * {
+    opacity: 1;
+  }
+
+  .glitch-btn::before,
+  .glitch-btn::after {
+    content: attr(data-text);
+    @apply absolute inset-0 flex items-center justify-center bg-neon-cyan;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .glitch-btn:hover::before,
+  .glitch-btn:focus::before {
+    opacity: 1;
+    @apply text-neon-magenta;
+    animation: glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .glitch-btn:hover::after,
+  .glitch-btn:focus::after {
+    opacity: 1;
+    @apply text-cyber-black;
+    animation: glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+  }
+
+  .glitch-btn:disabled::before,
+  .glitch-btn:disabled::after {
+    display: none;
+  }
+
+  /* Glitch Button - Magenta */
+  .glitch-btn-magenta {
+    @apply border-neon-magenta text-neon-magenta;
+  }
+  .glitch-btn-magenta:hover,
+  .glitch-btn-magenta:focus {
+    @apply bg-neon-magenta;
+    box-shadow: 0 0 25px var(--color-neon-magenta);
+  }
+  .glitch-btn-magenta::before,
+  .glitch-btn-magenta::after {
+    @apply bg-neon-magenta;
+  }
+  .glitch-btn-magenta:hover::before,
+  .glitch-btn-magenta:focus::before {
+    @apply text-neon-cyan;
+  }
+
+  /* Glitch Button - Amber */
+  .glitch-btn-amber {
+    @apply border-neon-amber text-neon-amber;
+  }
+  .glitch-btn-amber:hover,
+  .glitch-btn-amber:focus {
+    @apply bg-neon-amber;
+    box-shadow: 0 0 25px var(--color-neon-amber);
+  }
+  .glitch-btn-amber::before,
+  .glitch-btn-amber::after {
+    @apply bg-neon-amber;
+  }
+  .glitch-btn-amber:hover::before,
+  .glitch-btn-amber:focus::before {
+    @apply text-cyber-black;
+  }
+
+  /* Glitch Button - Green */
+  .glitch-btn-green {
+    @apply border-neon-green text-neon-green;
+  }
+  .glitch-btn-green:hover,
+  .glitch-btn-green:focus {
+    @apply bg-neon-green;
+    box-shadow: 0 0 25px var(--color-neon-green);
+  }
+  .glitch-btn-green::before,
+  .glitch-btn-green::after {
+    @apply bg-neon-green;
+  }
+  .glitch-btn-green:hover::before,
+  .glitch-btn-green:focus::before {
+    @apply text-cyber-black;
+  }
+
+  /* Glitch Button - Red */
+  .glitch-btn-red {
+    @apply border-neon-red text-neon-red;
+  }
+  .glitch-btn-red:hover,
+  .glitch-btn-red:focus {
+    @apply bg-neon-red;
+    box-shadow: 0 0 25px var(--color-neon-red);
+  }
+  .glitch-btn-red::before,
+  .glitch-btn-red::after {
+    @apply bg-neon-red;
+  }
+  .glitch-btn-red:hover::before,
+  .glitch-btn-red:focus::before {
+    @apply text-cyber-black;
+  }
+
+  /* Glitch Button - Ghost */
+  .glitch-btn-ghost {
+    @apply border-zinc-600 text-zinc-400 bg-transparent;
+  }
+  .glitch-btn-ghost:hover,
+  .glitch-btn-ghost:focus {
+    @apply bg-zinc-700 text-zinc-200 border-zinc-500;
+    box-shadow: none;
+  }
+  .glitch-btn-ghost::before,
+  .glitch-btn-ghost::after {
+    @apply bg-zinc-600;
+  }
+  .glitch-btn-ghost:hover::before,
+  .glitch-btn-ghost:focus::before {
+    @apply text-zinc-200;
+  }
+
+  /* === CYBER ICON BUTTON WITH GLITCH === */
+
+  .cyber-icon-btn-glitch {
+    @apply relative inline-flex items-center justify-center whitespace-nowrap;
+    @apply bg-transparent font-mono cursor-pointer overflow-hidden;
+    @apply border border-neon-cyan text-neon-cyan rounded-full;
+    @apply transition-all duration-200;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled),
+  .cyber-icon-btn-glitch:focus:not(:disabled) {
+    @apply bg-neon-cyan text-cyber-black border-neon-cyan outline-none;
+    box-shadow: 0 0 25px var(--color-neon-cyan);
+  }
+
+  .cyber-icon-btn-glitch:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .cyber-icon-btn-glitch:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .cyber-icon-btn-glitch:disabled:hover {
+    @apply bg-transparent;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.1);
+  }
+
+  /* Icon layers */
+  .cyber-icon-btn-glitch .icon-main {
+    @apply relative z-10 flex items-center justify-center;
+    transition: opacity 0.15s ease;
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled) .icon-main,
+  .cyber-icon-btn-glitch:focus:not(:disabled) .icon-main {
+    opacity: 0;
+  }
+
+  .cyber-icon-btn-glitch .icon-glitch {
+    @apply absolute inset-0 flex items-center justify-center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled) .icon-glitch,
+  .cyber-icon-btn-glitch:focus:not(:disabled) .icon-glitch {
+    opacity: 1;
+  }
+
+  .cyber-icon-btn-glitch .icon-glitch-1 {
+    color: #ff00ff;
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled) .icon-glitch-1,
+  .cyber-icon-btn-glitch:focus:not(:disabled) .icon-glitch-1 {
+    animation: icon-glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .cyber-icon-btn-glitch .icon-glitch-2 {
+    color: #000000;
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled) .icon-glitch-2,
+  .cyber-icon-btn-glitch:focus:not(:disabled) .icon-glitch-2 {
+    animation: icon-glitch-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+  }
+
+  /* Size variants */
+  .cyber-icon-btn-xs {
+    @apply p-1;
+  }
+  .cyber-icon-btn-xs .icon-main svg,
+  .cyber-icon-btn-xs .icon-glitch svg {
+    @apply w-3 h-3;
+  }
+
+  .cyber-icon-btn-sm {
+    @apply p-1.5;
+  }
+  .cyber-icon-btn-sm .icon-main svg,
+  .cyber-icon-btn-sm .icon-glitch svg {
+    @apply w-4 h-4;
+  }
+
+  .cyber-icon-btn-md {
+    @apply p-2;
+  }
+  .cyber-icon-btn-md .icon-main svg,
+  .cyber-icon-btn-md .icon-glitch svg {
+    @apply w-5 h-5;
+  }
+
+  .cyber-icon-btn-lg {
+    @apply p-2.5;
+  }
+  .cyber-icon-btn-lg .icon-main svg,
+  .cyber-icon-btn-lg .icon-glitch svg {
+    @apply w-5 h-5;
+  }
+
+  .cyber-icon-btn-xl {
+    @apply p-3;
+  }
+  .cyber-icon-btn-xl .icon-main svg,
+  .cyber-icon-btn-xl .icon-glitch svg {
+    @apply w-5 h-5;
+  }
+
+  /* Color variants - Magenta */
+  .cyber-icon-btn-glitch-magenta {
+    @apply border-neon-magenta text-neon-magenta;
+    box-shadow: 0 0 8px rgba(255, 0, 255, 0.2);
+  }
+  .cyber-icon-btn-glitch-magenta:hover:not(:disabled),
+  .cyber-icon-btn-glitch-magenta:focus:not(:disabled) {
+    @apply bg-neon-magenta border-neon-magenta;
+    box-shadow: 0 0 25px var(--color-neon-magenta);
+  }
+  .cyber-icon-btn-glitch-magenta .icon-glitch-1 {
+    color: #00ffff;
+  }
+
+  /* Color variants - Green */
+  .cyber-icon-btn-glitch-green {
+    @apply border-neon-green text-neon-green;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
+  }
+  .cyber-icon-btn-glitch-green:hover:not(:disabled),
+  .cyber-icon-btn-glitch-green:focus:not(:disabled) {
+    @apply bg-neon-green border-neon-green;
+    box-shadow: 0 0 25px var(--color-neon-green);
+  }
+  .cyber-icon-btn-glitch-green .icon-glitch-1 {
+    color: #ff00ff;
+  }
+
+  /* Color variants - Amber */
+  .cyber-icon-btn-glitch-amber {
+    @apply border-neon-amber text-neon-amber;
+    box-shadow: 0 0 8px rgba(255, 191, 0, 0.2);
+  }
+  .cyber-icon-btn-glitch-amber:hover:not(:disabled),
+  .cyber-icon-btn-glitch-amber:focus:not(:disabled) {
+    @apply bg-neon-amber border-neon-amber;
+    box-shadow: 0 0 25px var(--color-neon-amber);
+  }
+  .cyber-icon-btn-glitch-amber .icon-glitch-1 {
+    color: #ff6600;
+  }
+
+  /* Color variants - Ghost */
+  .cyber-icon-btn-glitch-ghost {
+    @apply border-zinc-600 text-zinc-400;
+    box-shadow: none;
+  }
+  .cyber-icon-btn-glitch-ghost:hover:not(:disabled),
+  .cyber-icon-btn-glitch-ghost:focus:not(:disabled) {
+    @apply bg-zinc-800 text-zinc-200 border-zinc-500;
+    box-shadow: none;
+  }
+  .cyber-icon-btn-glitch-ghost .icon-glitch-1 {
+    color: #666;
+  }
+  .cyber-icon-btn-glitch-ghost .icon-glitch-2 {
+    color: #999;
+  }
+
+  /* Active states */
+  .cyber-icon-btn-glitch-active {
+    @apply border-neon-cyan text-neon-cyan bg-neon-cyan/10;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  }
+  .cyber-icon-btn-glitch-active-green {
+    @apply border-neon-green text-neon-green bg-neon-green/10;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+  }
+  .cyber-icon-btn-glitch-active-magenta {
+    @apply border-neon-magenta text-neon-magenta bg-neon-magenta/10;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+  }
+  .cyber-icon-btn-glitch-active-amber {
+    @apply border-neon-amber text-neon-amber bg-neon-amber/10;
+    box-shadow: 0 0 15px rgba(255, 191, 0, 0.4);
+  }
+  .cyber-icon-btn-glitch-active-ghost {
+    @apply border-zinc-600 text-zinc-300 bg-zinc-800/30;
+  }
+
+  /* Label styling */
+  .cyber-icon-btn-glitch .btn-label {
+    @apply ml-1.5 text-[10px] uppercase tracking-wider;
+    transition: opacity 0.15s ease;
+  }
+
+  .cyber-icon-btn-glitch:has(.btn-label) {
+    @apply px-2.5;
+  }
+
+  .cyber-icon-btn-glitch:hover:not(:disabled) .btn-label,
+  .cyber-icon-btn-glitch:focus:not(:disabled) .btn-label {
+    opacity: 0;
+  }
+
+  /* === CORNER BRACKETS === */
+
+  .bracket-corners {
+    @apply relative;
+  }
+
+  .bracket-corners::before,
+  .bracket-corners::after {
+    content: "";
+    @apply absolute w-6 h-6;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+  }
+
+  .bracket-corners::before {
+    @apply top-0 left-0;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .bracket-corners::after {
+    @apply bottom-0 right-0;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* === DECORATIVE ELEMENTS === */
+
+  .circuit-line {
+    @apply h-px w-full;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 255, 255, 0.3) 10%,
+      rgba(0, 255, 255, 0.5) 50%,
+      rgba(255, 0, 255, 0.3) 90%,
+      transparent 100%
+    );
+  }
+
+  .terminal-prompt::before {
+    content: ">";
+    @apply text-neon-cyan mr-2;
+    animation: blink 1s step-end infinite;
+  }
+
+  .typing-cursor::after {
+    content: "\25AC";
+    @apply text-neon-cyan;
+    animation: blink 1s step-end infinite;
+  }
+
+  .scan-effect::after {
+    content: "";
+    @apply absolute inset-x-0 h-px bg-neon-cyan/30;
+    animation: scan 4s linear infinite;
+  }
+
+  /* Data stream background */
+  .data-stream-bg {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 255, 255, 0.03) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(255, 0, 255, 0.03) 100%
+    );
+  }
+
+  /* Holographic shimmer */
+  .holo-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 255, 255, 0.1) 45%,
+      rgba(255, 0, 255, 0.1) 55%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: borderFlow 3s linear infinite;
+  }
+
+  /* Status indicators */
+  .status-online {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .status-online::before {
+    content: "";
+    @apply w-2 h-2 rounded-full bg-neon-green;
+    box-shadow: 0 0 8px #00ff00;
+    animation: pulse 2s infinite;
+  }
+
+  /* Profit/Loss */
+  .profit {
+    @apply text-neon-green;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  }
+
+  .loss {
+    @apply text-neon-red;
+    text-shadow: 0 0 10px rgba(255, 0, 64, 0.5);
+  }
+}
+
+/* === REDUCED MOTION === */
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-btn:hover::before,
+  .glitch-btn:focus::before,
+  .glitch-btn:hover::after,
+  .glitch-btn:focus::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .glitch-btn:hover .btn-text {
+    opacity: 1;
+  }
+
+  .cyber-icon-btn-glitch:hover .icon-glitch,
+  .cyber-icon-btn-glitch:focus .icon-glitch {
+    animation: none;
+    opacity: 0;
+  }
+
+  .cyber-icon-btn-glitch:hover .icon-main,
+  .cyber-icon-btn-glitch:focus .icon-main {
+    opacity: 1;
+  }
+}

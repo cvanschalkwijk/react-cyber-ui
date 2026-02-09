@@ -1,0 +1,75 @@
+@reference "../../styles/cyber.css";
+
+/* CyberAccordion - cyberpunk-styled collapsible sections */
+
+.cyber-accordion {
+  @apply flex flex-col gap-2;
+}
+
+.cyber-accordion-item {
+  @apply border border-neon-cyan/20 bg-cyber-dark;
+}
+
+.cyber-accordion-header {
+  @apply flex;
+}
+
+.cyber-accordion-trigger {
+  @apply flex-1 flex items-center justify-between gap-2;
+  @apply px-4 py-3 text-left;
+  @apply bg-cyber-dark hover:bg-neon-cyan/5 transition-colors;
+  @apply focus:outline-none focus:ring-1 focus:ring-neon-cyan/30 focus:ring-inset;
+}
+
+.cyber-accordion-chevron {
+  @apply w-4 h-4 text-neon-cyan/50 transition-transform duration-200 flex-shrink-0;
+}
+
+.cyber-accordion-item[data-state="open"] .cyber-accordion-chevron {
+  @apply rotate-180;
+}
+
+.cyber-accordion-content {
+  @apply overflow-hidden;
+}
+
+.cyber-accordion-content[data-state="open"] {
+  animation: cyber-accordion-down 0.2s ease-out;
+}
+
+.cyber-accordion-content[data-state="closed"] {
+  animation: cyber-accordion-up 0.2s ease-out;
+}
+
+.cyber-accordion-content-inner {
+  @apply px-4 py-3 border-t border-neon-cyan/20;
+}
+
+@keyframes cyber-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes cyber-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-accordion-content[data-state="open"],
+  .cyber-accordion-content[data-state="closed"] {
+    animation: none;
+  }
+  .cyber-accordion-chevron {
+    @apply transition-none;
+  }
+}

@@ -1,0 +1,43 @@
+@reference "../../styles/cyber.css";
+
+/* CyberTag - badge/chip component with severity colors */
+
+.cyber-tag {
+  @apply inline-flex items-center gap-1 px-2 py-0.5;
+  @apply font-mono text-xs uppercase tracking-wider;
+  @apply border transition-colors;
+}
+
+.cyber-tag-rounded {
+  @apply rounded-full;
+}
+
+/* Success - green */
+.cyber-tag-success {
+  @apply bg-neon-green/10 border-neon-green/30 text-neon-green;
+}
+
+/* Info - cyan */
+.cyber-tag-info {
+  @apply bg-neon-cyan/10 border-neon-cyan/30 text-neon-cyan;
+}
+
+/* Warn - amber */
+.cyber-tag-warn {
+  @apply bg-neon-amber/10 border-neon-amber/30 text-neon-amber;
+}
+
+/* Danger - red */
+.cyber-tag-danger {
+  @apply bg-neon-red/10 border-neon-red/30 text-neon-red;
+}
+
+/* Secondary - gray */
+.cyber-tag-secondary {
+  @apply bg-zinc-500/10 border-zinc-500/30 text-zinc-400;
+}
+
+/* Icon */
+.cyber-tag-icon {
+  @apply flex-shrink-0;
+}

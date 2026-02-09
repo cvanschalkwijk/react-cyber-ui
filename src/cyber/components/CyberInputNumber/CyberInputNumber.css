@@ -1,0 +1,71 @@
+@reference "../../styles/cyber.css";
+
+/* CyberInputNumber - compact numeric input */
+
+.cyber-input-number-wrapper {
+  @apply inline-block;
+}
+
+.cyber-input-number-container {
+  @apply relative flex items-center;
+  @apply bg-cyber-void border border-neon-cyan/30 px-2 py-1;
+  @apply transition-all duration-300;
+}
+
+.cyber-input-number-container:hover {
+  @apply border-neon-cyan/50;
+}
+
+.cyber-input-number-container:focus-within {
+  @apply border-neon-cyan;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.05);
+}
+
+/* Corner accents */
+.cyber-input-number-wrapper .corner-accent {
+  @apply absolute w-2 h-2 pointer-events-none;
+  @apply transition-all duration-300 opacity-0;
+}
+
+.cyber-input-number-container:focus-within .corner-accent {
+  @apply opacity-100;
+}
+
+.cyber-input-number-wrapper .corner-tl {
+  @apply top-0 left-0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  @apply border-neon-cyan/50;
+}
+
+.cyber-input-number-wrapper .corner-br {
+  @apply bottom-0 right-0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  @apply border-neon-magenta/50;
+}
+
+/* Input field */
+.cyber-input-number-field {
+  @apply w-full bg-transparent font-mono text-sm;
+  @apply outline-none border-none;
+  @apply text-neon-cyan caret-neon-cyan placeholder-neon-cyan/30;
+}
+
+.cyber-input-number-field::placeholder {
+  @apply font-mono text-sm;
+}
+
+/* Disabled state */
+.cyber-input-number-wrapper.is-disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.cyber-input-number-wrapper.is-disabled .cyber-input-number-container {
+  @apply pointer-events-none;
+}
+
+/* Selection styling */
+.cyber-input-number-field::selection {
+  @apply bg-neon-magenta/30;
+}

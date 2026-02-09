@@ -1,0 +1,33 @@
+@reference "../../styles/cyber.css";
+
+/* CyberPaginator - cyberpunk-styled page navigation */
+
+.cyber-paginator {
+  @apply flex items-center justify-between px-4 py-2 bg-cyber-dark;
+}
+
+.cyber-paginator-info {
+  @apply flex items-center;
+}
+
+.cyber-paginator-controls {
+  @apply flex items-center gap-1;
+}
+
+.cyber-paginator-btn {
+  @apply p-1.5 text-neon-cyan/50 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-all duration-200;
+  @apply disabled:text-neon-cyan/20 disabled:hover:bg-transparent disabled:cursor-not-allowed;
+}
+
+.cyber-paginator-pages {
+  @apply flex items-center gap-0.5 mx-1;
+}
+
+.cyber-paginator-page {
+  @apply min-w-[28px] h-7 px-2 font-mono text-xs text-neon-cyan/60 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-all duration-200;
+}
+
+.cyber-paginator-page--active {
+  @apply bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}

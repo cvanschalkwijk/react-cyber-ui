@@ -1,0 +1,33 @@
+/* Character-level glitch effect for GlitchText */
+.char-glitch {
+  display: inline-block;
+  animation: char-glitch 0.5s ease-out;
+}
+
+@keyframes char-glitch {
+  0% {
+    text-shadow: 1px 0 #0ff, -1px 0 #f0f, 0 0 6px #0ff;
+    transform: scale(1.15);
+    filter: brightness(1.6);
+  }
+  20% {
+    text-shadow: -1px 0 #0ff, 1px 0 #f0f, 0 0 8px #f0f;
+    transform: scale(1.1) translateX(-1px);
+    filter: brightness(1.5);
+  }
+  40% {
+    text-shadow: 1px 0 #0ff, -1px 0 #f0f, 0 0 5px #0ff;
+    transform: scale(1.05) translateX(1px);
+    filter: brightness(1.3);
+  }
+  70% {
+    text-shadow: 0 0 3px #0ff;
+    transform: scale(1.02);
+    filter: brightness(1.15);
+  }
+  100% {
+    text-shadow: none;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}

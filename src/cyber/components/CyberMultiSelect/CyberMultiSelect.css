@@ -1,0 +1,130 @@
+@reference "../../styles/cyber.css";
+
+/* CyberMultiSelect - cyberpunk multi-select dropdown */
+
+.cyber-multiselect {
+  @apply relative inline-block;
+}
+
+.cyber-multiselect-anchor {
+  @apply w-full;
+}
+
+.cyber-multiselect-container {
+  @apply relative flex items-center gap-2;
+  @apply bg-cyber-dark border border-neon-cyan/30 px-3 py-1.5;
+  @apply transition-all duration-300 min-w-[150px];
+}
+
+.cyber-multiselect-container:hover {
+  @apply border-neon-cyan/50;
+}
+
+.cyber-multiselect-container[data-focus="true"] {
+  @apply border-neon-cyan;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.05);
+}
+
+/* Corner accents */
+.cyber-multiselect-corner {
+  @apply absolute w-2 h-2 pointer-events-none;
+  @apply transition-all duration-300 opacity-0;
+}
+
+.cyber-multiselect-container[data-focus="true"] .cyber-multiselect-corner {
+  @apply opacity-100;
+}
+
+.cyber-multiselect-corner-tl {
+  @apply top-0 left-0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  @apply border-neon-cyan/50;
+}
+
+.cyber-multiselect-corner-br {
+  @apply bottom-0 right-0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  @apply border-neon-magenta/50;
+}
+
+.cyber-multiselect-selected {
+  @apply flex-1 flex flex-wrap items-center gap-1 min-h-[1.5rem];
+}
+
+.cyber-multiselect-placeholder {
+  @apply text-neon-cyan/40 font-mono text-xs;
+}
+
+.cyber-multiselect-chip {
+  @apply inline-flex items-center px-1.5 py-0.5;
+  @apply bg-neon-cyan/10 border border-neon-cyan/30;
+  @apply text-neon-cyan font-mono text-xs;
+}
+
+.cyber-multiselect-summary {
+  @apply text-neon-cyan font-mono text-xs;
+}
+
+.cyber-multiselect-trigger {
+  @apply p-1 text-neon-cyan/60 hover:text-neon-cyan transition-colors flex-shrink-0;
+  @apply focus:outline-none;
+}
+
+/* Dropdown Content */
+.cyber-multiselect-content {
+  @apply z-[200] max-h-[300px] overflow-auto;
+  @apply bg-cyber-dark border border-neon-cyan/30;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: cyber-multiselect-in 0.15s ease-out;
+}
+
+@keyframes cyber-multiselect-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cyber-multiselect-viewport {
+  @apply p-1;
+}
+
+.cyber-multiselect-item {
+  @apply relative flex items-center gap-2 px-3 py-2;
+  @apply text-sm font-mono cursor-pointer select-none transition-colors;
+  @apply text-neon-cyan/70;
+  @apply focus:outline-none;
+}
+
+.cyber-multiselect-item:hover {
+  @apply bg-neon-cyan/10 text-neon-cyan;
+}
+
+.cyber-multiselect-indicator {
+  @apply w-4 h-4 flex items-center justify-center text-neon-green;
+}
+
+.cyber-multiselect-indicator[data-checked="false"] {
+  @apply opacity-0;
+}
+
+.cyber-multiselect-indicator[data-checked="true"] {
+  @apply opacity-100;
+}
+
+.cyber-multiselect-item-label {
+  @apply flex-1;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-multiselect-content {
+    animation: none;
+  }
+}

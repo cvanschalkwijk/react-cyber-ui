@@ -1,0 +1,244 @@
+@reference "../../styles/cyber.css";
+
+/* ============================================================================
+   CyberDatePicker - Trigger Field
+   ============================================================================ */
+
+.cyber-datepicker {
+  @apply relative inline-block;
+}
+
+.cyber-datepicker-field {
+  @apply relative flex items-center gap-2 cursor-pointer;
+  @apply bg-cyber-void border border-neon-cyan/30 px-3 py-1.5;
+  @apply font-mono text-sm text-neon-cyan;
+  @apply transition-all duration-300;
+}
+
+.cyber-datepicker-field:hover:not(.is-disabled) {
+  @apply border-neon-cyan/50;
+}
+
+.cyber-datepicker-field.is-open {
+  @apply border-neon-cyan;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.05);
+}
+
+.cyber-datepicker-field.is-disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Corner accents */
+.cyber-datepicker-field .corner-accent {
+  @apply absolute w-2 h-2 pointer-events-none;
+  @apply transition-all duration-300 opacity-0;
+}
+
+.cyber-datepicker-field.is-open .corner-accent {
+  @apply opacity-100;
+}
+
+.cyber-datepicker-field .corner-tl {
+  @apply top-0 left-0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  @apply border-neon-cyan/50;
+}
+
+.cyber-datepicker-field .corner-br {
+  @apply bottom-0 right-0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  @apply border-neon-magenta/50;
+}
+
+.cyber-datepicker-text {
+  @apply text-neon-cyan/30;
+}
+
+.cyber-datepicker-text.has-value {
+  @apply text-neon-cyan;
+}
+
+.cyber-datepicker-icon {
+  @apply text-neon-cyan/60 transition-colors;
+}
+
+.cyber-datepicker-field:hover .cyber-datepicker-icon {
+  @apply text-neon-cyan;
+}
+
+/* ============================================================================
+   CyberDatePicker - Popover
+   ============================================================================ */
+
+.cyber-datepicker-popover {
+  @apply absolute z-[200] mt-1 bg-cyber-dark border border-neon-cyan/30 p-3;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: cyber-datepicker-in 0.15s ease-out;
+}
+
+.cyber-datepicker-range-popover {
+  @apply p-0;
+}
+
+@keyframes cyber-datepicker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   CyberDatePicker - Presets Panel
+   ============================================================================ */
+
+.cyber-datepicker-presets {
+  @apply flex flex-col gap-0.5 p-3 border-r border-neon-cyan/20 min-w-[130px];
+  @apply bg-cyber-void/50;
+}
+
+.cyber-datepicker-preset-btn {
+  @apply px-3 py-1.5 text-xs font-mono text-left;
+  @apply text-neon-cyan/60 hover:text-neon-cyan;
+  @apply hover:bg-neon-cyan/10 transition-colors;
+  @apply rounded-sm;
+}
+
+.cyber-datepicker-preset-btn:hover {
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.05);
+}
+
+/* ============================================================================
+   CyberDatePicker - Calendar (react-day-picker overrides)
+   ============================================================================ */
+
+.cyber-datepicker-calendar {
+  @apply p-3;
+}
+
+/* Root */
+.cyber-rdp {
+  @apply font-mono;
+  --rdp-accent-color: #00ffff;
+  --rdp-accent-background-color: rgba(0, 255, 255, 0.2);
+}
+
+/* Months container */
+.cyber-rdp-months {
+  @apply flex gap-4;
+}
+
+.cyber-rdp-month {
+  /* individual month */
+}
+
+/* Caption / heading */
+.cyber-rdp-caption {
+  @apply flex items-center justify-center text-sm font-medium text-neon-cyan mb-3;
+}
+
+/* Nav buttons */
+.cyber-rdp-nav {
+  @apply flex gap-1;
+}
+
+.cyber-rdp-nav-btn {
+  @apply p-1 text-neon-cyan/60 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-colors rounded;
+  @apply focus:outline-none focus:ring-1 focus:ring-neon-cyan/50;
+  @apply disabled:opacity-30 disabled:cursor-not-allowed;
+}
+
+/* Hide default chevron SVG since we use custom component */
+.cyber-rdp-chevron {
+  @apply hidden;
+}
+
+/* Weekday header */
+.cyber-rdp-weekdays {
+  @apply flex mb-1;
+}
+
+.cyber-rdp-weekday {
+  @apply w-8 h-8 text-xs text-neon-cyan/50 font-medium flex items-center justify-center;
+}
+
+/* Weeks */
+.cyber-rdp-weeks {
+  /* grid of weeks */
+}
+
+.cyber-rdp-week {
+  @apply flex;
+}
+
+/* Day cells */
+.cyber-rdp-day {
+  @apply w-8 h-8;
+}
+
+.cyber-rdp-day-btn {
+  @apply w-full h-full flex items-center justify-center text-xs;
+  @apply text-neon-cyan/70 hover:text-neon-cyan hover:bg-neon-cyan/10;
+  @apply transition-colors cursor-pointer;
+  @apply focus:outline-none focus:ring-1 focus:ring-neon-cyan/50 focus:z-10;
+}
+
+/* Selected day */
+.cyber-rdp-selected .cyber-rdp-day-btn {
+  @apply bg-neon-cyan/30 text-neon-cyan font-bold;
+}
+
+/* Today */
+.cyber-rdp-today .cyber-rdp-day-btn {
+  @apply border border-neon-magenta/50;
+}
+
+/* Outside month */
+.cyber-rdp-outside .cyber-rdp-day-btn {
+  @apply text-neon-cyan/20 pointer-events-none;
+}
+
+/* Disabled */
+.cyber-rdp-disabled .cyber-rdp-day-btn {
+  @apply opacity-30 cursor-not-allowed pointer-events-none;
+}
+
+/* ============================================================================
+   Range Selection Highlighting
+   ============================================================================ */
+
+/* Range start */
+.cyber-rdp-range-start .cyber-rdp-day-btn {
+  @apply bg-neon-cyan/30 text-neon-cyan font-bold rounded-l-sm;
+}
+
+/* Range end */
+.cyber-rdp-range-end .cyber-rdp-day-btn {
+  @apply bg-neon-magenta/30 text-neon-magenta font-bold rounded-r-sm;
+}
+
+/* Range middle (between start and end) */
+.cyber-rdp-range-middle .cyber-rdp-day-btn {
+  @apply bg-neon-cyan/10 text-neon-cyan/80;
+}
+
+/* When start and end are same day */
+.cyber-rdp-range-start.cyber-rdp-range-end .cyber-rdp-day-btn {
+  @apply rounded-sm;
+  background: linear-gradient(90deg, rgba(0, 255, 255, 0.3) 0%, rgba(255, 0, 255, 0.3) 100%);
+}
+
+/* ============================================================================
+   Reduced Motion
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-datepicker-popover {
+    animation: none;
+  }
+}

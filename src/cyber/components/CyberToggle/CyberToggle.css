@@ -1,0 +1,51 @@
+@reference "../../styles/cyber.css";
+
+/* CyberToggle - glitch-styled toggle button for selectors (timeframe, range, etc.) */
+
+.cyber-toggle {
+  @apply relative px-3 py-0.5 bg-transparent font-mono text-xs font-bold uppercase tracking-wider cursor-pointer overflow-hidden;
+  @apply border border-zinc-600 text-zinc-400;
+  @apply transition-all duration-200;
+}
+
+.cyber-toggle:hover {
+  @apply border-neon-cyan bg-neon-cyan text-cyber-black;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.cyber-toggle::before,
+.cyber-toggle::after {
+  content: attr(data-text);
+  @apply absolute inset-0 flex items-center justify-center bg-neon-cyan;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cyber-toggle:hover::before {
+  opacity: 1;
+  @apply text-neon-magenta;
+  animation: glitch-anim 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.cyber-toggle:hover::after {
+  opacity: 1;
+  @apply text-cyber-black;
+  animation: glitch-anim 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+}
+
+.cyber-toggle-active {
+  @apply border-neon-cyan text-neon-cyan bg-neon-cyan/10;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.cyber-toggle-active:hover {
+  @apply bg-neon-cyan text-cyber-black;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-toggle::before,
+  .cyber-toggle::after {
+    animation: none;
+  }
+}

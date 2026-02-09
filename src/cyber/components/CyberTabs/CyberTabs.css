@@ -1,0 +1,68 @@
+@reference "../../styles/cyber.css";
+
+/* CyberTabs - cyberpunk-styled tab navigation */
+
+.cyber-tabs {
+  @apply flex flex-col;
+}
+
+.cyber-tabs-list {
+  @apply relative flex border-b border-neon-cyan/20;
+}
+
+.cyber-tab-trigger {
+  @apply relative px-4 py-2 font-mono text-sm uppercase tracking-wider;
+  @apply text-neon-cyan/50 transition-colors duration-200;
+  @apply focus:outline-none focus:text-neon-cyan;
+  @apply hover:text-neon-cyan/80;
+  @apply data-[state=active]:text-neon-cyan;
+}
+
+.cyber-tab-trigger::after {
+  content: "";
+  @apply absolute bottom-0 left-0 right-0 h-0.5;
+  @apply bg-neon-cyan opacity-0 transition-opacity duration-200;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.cyber-tab-trigger[data-state="active"]::after {
+  @apply opacity-100;
+}
+
+/* Glow effect on active tab */
+.cyber-tab-trigger[data-state="active"] {
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.cyber-tabs-content-wrapper {
+  @apply relative;
+}
+
+.cyber-tab-content {
+  @apply focus:outline-none;
+}
+
+.cyber-tab-content[data-state="inactive"] {
+  @apply hidden;
+}
+
+/* Animation */
+.cyber-tab-content[data-state="active"] {
+  animation: cyber-tab-fade-in 0.2s ease-out;
+}
+
+@keyframes cyber-tab-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-tab-content[data-state="active"] {
+    animation: none;
+  }
+}

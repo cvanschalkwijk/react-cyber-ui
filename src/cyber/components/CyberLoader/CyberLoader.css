@@ -1,0 +1,24 @@
+/* CyberLoader - animated bracket loader with pulsing dots */
+
+.cyber-loader .cyber-loader-dot {
+  color: rgba(0, 255, 255, 0.3);
+  animation: cyber-pulse 900ms ease-in-out infinite;
+}
+
+@keyframes cyber-pulse {
+  0%,
+  100% {
+    color: rgba(0, 255, 255, 0.3);
+  }
+  50% {
+    color: #00ffff;
+    text-shadow: 0 0 8px #00ffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-loader .cyber-loader-dot {
+    animation: none;
+    color: #00ffff;
+  }
+}

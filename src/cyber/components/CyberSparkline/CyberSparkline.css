@@ -1,0 +1,111 @@
+@reference "../../styles/cyber.css";
+
+.cyber-sparkline-container {
+  overflow: hidden;
+}
+
+.cyber-sparkline {
+  display: block;
+}
+
+.pulse-ring {
+  animation: sparkline-pulse-expand 2s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes sparkline-pulse-expand {
+  0%,
+  100% {
+    r: 3;
+    opacity: 0.8;
+  }
+  50% {
+    r: 6;
+    opacity: 0.3;
+  }
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+.base-line {
+  animation: sparkline-line-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkline-line-pulse {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.spark-runner {
+  animation: sparkline-spark-flicker 0.1s infinite;
+}
+
+@keyframes sparkline-spark-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.lightning-bolt {
+  animation: sparkline-lightning-flash 0.08s ease-out;
+}
+
+@keyframes sparkline-lightning-flash {
+  0% {
+    opacity: 1;
+    stroke-width: 2;
+  }
+  100% {
+    opacity: 0;
+    stroke-width: 0.5;
+  }
+}
+
+.area-fill {
+  animation: sparkline-area-breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkline-area-breathe {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.data-point {
+  transition: opacity 0.2s ease;
+}
+
+.cyber-sparkline-container:hover .data-point {
+  opacity: 0.9 !important;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .base-line,
+  .spark-runner,
+  .lightning-bolt,
+  .area-fill {
+    animation: none;
+  }
+}

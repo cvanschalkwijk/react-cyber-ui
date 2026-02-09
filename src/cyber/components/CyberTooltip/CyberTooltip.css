@@ -1,0 +1,88 @@
+@reference "../../styles/cyber.css";
+
+/* CyberTooltip - cyberpunk-styled tooltip */
+
+.cyber-tooltip {
+  position: relative;
+  z-index: 9999;
+  background: rgba(10, 10, 15, 0.98);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  pointer-events: none;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2), inset 0 0 20px rgba(255, 0, 255, 0.03);
+  animation: cyber-tooltip-in 0.1s ease-out;
+}
+
+.cyber-tooltip-cyan {
+  border-color: rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 20px rgba(0, 255, 255, 0.03);
+}
+
+.cyber-tooltip-magenta {
+  border-color: rgba(255, 0, 255, 0.3);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2), inset 0 0 20px rgba(255, 0, 255, 0.03);
+}
+
+.cyber-tooltip-content {
+  @apply px-3 py-2 font-mono text-xs;
+}
+
+/* Corner accents */
+.cyber-tooltip-corner {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  pointer-events: none;
+}
+
+.cyber-tooltip-corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid rgba(0, 255, 255, 0.5);
+  border-left: 2px solid rgba(0, 255, 255, 0.5);
+}
+
+.cyber-tooltip-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid rgba(255, 0, 255, 0.5);
+  border-right: 2px solid rgba(255, 0, 255, 0.5);
+}
+
+/* Cyan variant corners */
+.cyber-tooltip-cyan .cyber-tooltip-corner-tl {
+  border-top-color: rgba(0, 255, 255, 0.5);
+  border-left-color: rgba(0, 255, 255, 0.5);
+}
+
+.cyber-tooltip-cyan .cyber-tooltip-corner-br {
+  border-bottom-color: rgba(255, 0, 255, 0.5);
+  border-right-color: rgba(255, 0, 255, 0.5);
+}
+
+/* Magenta variant corners */
+.cyber-tooltip-magenta .cyber-tooltip-corner-tl {
+  border-top-color: rgba(255, 0, 255, 0.5);
+  border-left-color: rgba(255, 0, 255, 0.5);
+}
+
+.cyber-tooltip-magenta .cyber-tooltip-corner-br {
+  border-bottom-color: rgba(0, 255, 255, 0.5);
+  border-right-color: rgba(0, 255, 255, 0.5);
+}
+
+/* Entry animation */
+@keyframes cyber-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-tooltip {
+    animation: none;
+  }
+}

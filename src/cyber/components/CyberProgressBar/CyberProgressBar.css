@@ -1,0 +1,209 @@
+@reference "../../styles/cyber.css";
+
+.cyber-progress-bar {
+  @apply w-full;
+}
+
+.cyber-progress-label {
+  @apply flex items-center justify-between mb-1;
+}
+
+.cyber-progress-track {
+  @apply flex gap-0.5;
+}
+
+.cyber-progress-segment {
+  @apply flex-1 rounded-full;
+}
+
+/* Vertical tics variant - fixed width tics that fill container */
+.cyber-progress-bar--vertical .cyber-progress-track {
+  gap: 2px;
+}
+
+.cyber-progress-bar--vertical .cyber-progress-segment {
+  @apply rounded-full;
+  flex: 0 0 6px;
+  width: 6px;
+}
+
+/* Size variants - horizontal (default) */
+.cyber-progress-bar--xs .cyber-progress-segment {
+  @apply h-0.5;
+}
+
+.cyber-progress-bar--sm .cyber-progress-segment {
+  @apply h-1;
+}
+
+.cyber-progress-bar--md .cyber-progress-segment {
+  @apply h-1.5;
+}
+
+.cyber-progress-bar--lg .cyber-progress-segment {
+  @apply h-2;
+}
+
+/* Size variants - vertical tics (taller) */
+.cyber-progress-bar--vertical.cyber-progress-bar--xs .cyber-progress-segment {
+  @apply h-2;
+}
+
+.cyber-progress-bar--vertical.cyber-progress-bar--sm .cyber-progress-segment {
+  @apply h-3;
+}
+
+.cyber-progress-bar--vertical.cyber-progress-bar--md .cyber-progress-segment {
+  @apply h-4;
+}
+
+.cyber-progress-bar--vertical.cyber-progress-bar--lg .cyber-progress-segment {
+  @apply h-5;
+}
+
+/* Gradient variant - each filled segment gets a gradient position */
+.cyber-progress-segment--gradient {
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  background-size: 2000% 100%;
+}
+
+.cyber-progress-segment--gradient:nth-child(1) {
+  background-position: 0% 0;
+}
+.cyber-progress-segment--gradient:nth-child(2) {
+  background-position: 5% 0;
+}
+.cyber-progress-segment--gradient:nth-child(3) {
+  background-position: 10% 0;
+}
+.cyber-progress-segment--gradient:nth-child(4) {
+  background-position: 15% 0;
+}
+.cyber-progress-segment--gradient:nth-child(5) {
+  background-position: 20% 0;
+}
+.cyber-progress-segment--gradient:nth-child(6) {
+  background-position: 25% 0;
+}
+.cyber-progress-segment--gradient:nth-child(7) {
+  background-position: 30% 0;
+}
+.cyber-progress-segment--gradient:nth-child(8) {
+  background-position: 35% 0;
+}
+.cyber-progress-segment--gradient:nth-child(9) {
+  background-position: 40% 0;
+}
+.cyber-progress-segment--gradient:nth-child(10) {
+  background-position: 45% 0;
+}
+.cyber-progress-segment--gradient:nth-child(11) {
+  background-position: 50% 0;
+}
+.cyber-progress-segment--gradient:nth-child(12) {
+  background-position: 55% 0;
+}
+.cyber-progress-segment--gradient:nth-child(13) {
+  background-position: 60% 0;
+}
+.cyber-progress-segment--gradient:nth-child(14) {
+  background-position: 65% 0;
+}
+.cyber-progress-segment--gradient:nth-child(15) {
+  background-position: 70% 0;
+}
+.cyber-progress-segment--gradient:nth-child(16) {
+  background-position: 75% 0;
+}
+.cyber-progress-segment--gradient:nth-child(17) {
+  background-position: 80% 0;
+}
+.cyber-progress-segment--gradient:nth-child(18) {
+  background-position: 85% 0;
+}
+.cyber-progress-segment--gradient:nth-child(19) {
+  background-position: 90% 0;
+}
+.cyber-progress-segment--gradient:nth-child(20) {
+  background-position: 95% 0;
+}
+
+/* Indeterminate mode styles */
+.cyber-progress-indeterminate {
+  @apply w-full overflow-hidden rounded-full;
+}
+
+.cyber-progress-indeterminate-track {
+  @apply w-full bg-zinc-800/60 rounded-full relative overflow-hidden;
+}
+
+/* Size variants for indeterminate track */
+.cyber-progress-bar--xs .cyber-progress-indeterminate-track {
+  @apply h-0.5;
+}
+
+.cyber-progress-bar--sm .cyber-progress-indeterminate-track {
+  @apply h-1;
+}
+
+.cyber-progress-bar--md .cyber-progress-indeterminate-track {
+  @apply h-1.5;
+}
+
+.cyber-progress-bar--lg .cyber-progress-indeterminate-track {
+  @apply h-2;
+}
+
+.cyber-progress-indeterminate-scanner {
+  @apply absolute inset-y-0 rounded-full;
+  width: 80%;
+  animation: cyber-scan 1.8s ease-in-out infinite;
+}
+
+.cyber-progress-indeterminate-scanner--gradient {
+  background: linear-gradient(90deg, transparent 0%, #00ffff 10%, #ff00ff 90%, transparent 100%);
+}
+
+/* Glow effects for indeterminate variants */
+.cyber-progress-indeterminate--cyan .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.cyber-progress-indeterminate--magenta .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+}
+
+.cyber-progress-indeterminate--green .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
+}
+
+.cyber-progress-indeterminate--amber .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(255, 191, 0, 0.6);
+}
+
+.cyber-progress-indeterminate--red .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(255, 0, 64, 0.6);
+}
+
+.cyber-progress-indeterminate--gradient .cyber-progress-indeterminate-scanner {
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+@keyframes cyber-scan {
+  0% {
+    left: -80%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-progress-indeterminate-scanner {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.5;
+  }
+}
